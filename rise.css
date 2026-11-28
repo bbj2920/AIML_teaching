@@ -1,0 +1,221 @@
+/* Course slide theme. JupyterLab-RISE loads this file automatically for every notebook in this folder;
+   build/make_course.py also embeds it into the HTML exports. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap");
+
+:root {
+  --ds-ink: #14213d;
+  --ds-body: #2b3445;
+  --ds-muted: #5d6779;
+  --ds-accent: #2a78d6;
+  --ds-accent-dark: #1c5cab;
+  --ds-accent2: #eb6834;
+  --ds-soft: #f3f6fb;
+  --ds-soft2: #eaf1fb;
+  --ds-line: #dde4ee;
+  --ds-font: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --ds-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}
+
+/* ---------- canvas */
+.reveal, .reveal .slides { font-family: var(--ds-font); color: var(--ds-body); }
+.reveal .slides { text-align: left; }
+.reveal .slides > section, .reveal .slides > section > section { padding: 28px 56px 60px !important; }
+.reveal .slide-background { background: #ffffff; }
+.reveal .slides section { box-sizing: border-box !important; }
+.reveal .slides > section, .reveal .slides > section > section { top: 0 !important; }   /* titles at the same height */
+.reveal .jp-Cell, .reveal .jp-Cell-inputWrapper, .reveal .jp-Cell-outputWrapper,
+.reveal .jp-InputArea, .reveal .jp-OutputArea, .reveal .jp-MarkdownCell {
+  box-sizing: border-box !important; max-width: 100% !important; margin-left: 0 !important; padding-left: 0 !important;
+}
+.reveal .jp-Cell { width: 100% !important; padding: 0 !important; }
+.reveal .jp-RenderedMarkdown, .reveal .jp-MarkdownOutput { padding-left: 0 !important; margin-left: 0 !important; max-width: 100% !important; }
+
+/* ---------- markdown text */
+.reveal .jp-RenderedHTMLCommon {
+  font-family: var(--ds-font) !important;
+  font-size: 30px !important;
+  line-height: 1.5 !important;
+  color: var(--ds-body) !important;
+  padding-right: 0 !important;
+}
+.reveal .jp-RenderedHTMLCommon p { margin: 0.45em 0 !important; }
+.reveal .jp-RenderedHTMLCommon strong { color: var(--ds-ink); font-weight: 700; }
+.reveal .jp-RenderedHTMLCommon em { color: var(--ds-ink); }
+.reveal .jp-RenderedHTMLCommon a { color: var(--ds-accent); }
+
+/* headings: slide titles with an accent rule */
+.reveal .jp-RenderedHTMLCommon h1,
+.reveal .jp-RenderedHTMLCommon h2,
+.reveal .jp-RenderedHTMLCommon h3 {
+  font-family: var(--ds-font) !important;
+  color: var(--ds-ink) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.15 !important;
+  margin: 0 0 0.55em 0 !important;
+  padding-bottom: 0.3em;
+  border-bottom: 3px solid var(--ds-line);
+  position: relative;
+  text-transform: none;
+}
+.reveal .jp-RenderedHTMLCommon h1::after,
+.reveal .jp-RenderedHTMLCommon h2::after,
+.reveal .jp-RenderedHTMLCommon h3::after {
+  content: ""; position: absolute; left: 0; bottom: -3px; width: 90px; height: 3px;
+  background: var(--ds-accent);
+}
+.reveal .jp-RenderedHTMLCommon h1 { font-size: 56px !important; }
+.reveal .jp-RenderedHTMLCommon h2 { font-size: 48px !important; }
+.reveal .jp-RenderedHTMLCommon h3 { font-size: 42px !important; }
+.reveal .jp-RenderedHTMLCommon h1 .jp-InternalAnchorLink,
+.reveal .jp-RenderedHTMLCommon h2 .jp-InternalAnchorLink,
+.reveal .jp-RenderedHTMLCommon h3 .jp-InternalAnchorLink,
+.reveal .anchor-link { display: none !important; }
+
+/* lists */
+.reveal .jp-RenderedHTMLCommon ul, .reveal .jp-RenderedHTMLCommon ol { margin: 0.3em 0 0.6em 1.1em !important; }
+.reveal .jp-RenderedHTMLCommon li { margin: 0.28em 0 !important; padding-left: 0.2em; }
+.reveal .jp-RenderedHTMLCommon ul li::marker { color: var(--ds-accent); }
+.reveal .jp-RenderedHTMLCommon ol li::marker { color: var(--ds-accent); font-weight: 700; }
+
+/* tables */
+.reveal .jp-RenderedHTMLCommon table {
+  border-collapse: separate !important; border-spacing: 0; margin: 0.6em 0 !important;
+  font-size: 25px !important; border: 1px solid var(--ds-line); border-radius: 10px; overflow: hidden;
+  width: 100% !important; max-width: 100%; table-layout: auto;
+}
+.reveal .jp-RenderedHTMLCommon thead th {
+  background: var(--ds-ink) !important; color: #fff !important; font-weight: 600 !important;
+  text-align: left !important; padding: 9px 14px !important; border: none !important;
+}
+.reveal .jp-RenderedHTMLCommon td {
+  padding: 8px 14px !important; border: none !important; border-top: 1px solid var(--ds-line) !important;
+  text-align: left !important; vertical-align: top;
+}
+.reveal .jp-RenderedHTMLCommon tbody tr:nth-child(even) { background: var(--ds-soft) !important; }
+.reveal .jp-RenderedHTMLCommon tbody tr:hover { background: var(--ds-soft2) !important; }
+
+/* inline code and code blocks inside markdown */
+.reveal .jp-RenderedHTMLCommon code {
+  font-family: var(--ds-mono) !important; font-size: 0.86em !important;
+  background: var(--ds-soft2) !important; color: var(--ds-accent-dark) !important;
+  padding: 1px 6px !important; border-radius: 5px;
+}
+.reveal .jp-RenderedHTMLCommon pre {
+  background: #f6f8fb !important; border: 1px solid var(--ds-line) !important;
+  border-left: 5px solid var(--ds-accent) !important; border-radius: 8px; padding: 14px 18px !important;
+  font-size: 22px !important; line-height: 1.5 !important; box-shadow: none;
+}
+.reveal .jp-RenderedHTMLCommon pre code { background: none !important; color: var(--ds-ink) !important; padding: 0 !important; }
+.reveal .jp-RenderedHTMLCommon pre .c1, .reveal .jp-RenderedHTMLCommon pre .cm-comment { color: #2c6468 !important; }
+
+/* callouts (markdown blockquotes) */
+.reveal .jp-RenderedHTMLCommon blockquote {
+  background: var(--ds-soft2) !important; border-left: 6px solid var(--ds-accent) !important;
+  border-radius: 0 10px 10px 0; padding: 12px 20px !important; margin: 0.8em 0 !important;
+  color: var(--ds-ink) !important; font-style: normal !important;
+  display: block !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important;
+}
+.reveal .jp-RenderedHTMLCommon blockquote p { margin: 0.2em 0 !important; }
+
+/* images / figures */
+.reveal .jp-RenderedHTMLCommon img {
+  display: block; margin: 0.5em auto !important; max-width: 100% !important; max-height: 72vh;
+  border-radius: 8px;
+}
+
+/* math */
+.reveal .MathJax, .reveal mjx-container { font-size: 110% !important; }
+
+/* ---------- code cells */
+.reveal .jp-InputPrompt, .reveal .jp-OutputPrompt, .reveal .jp-InputArea-prompt, .reveal .jp-OutputArea-prompt,
+.reveal .jp-Collapser { display: none !important; }
+.reveal .jp-CodeCell .jp-InputArea-editor, .reveal .jp-CodeCell .jp-InputArea {
+  background: #f6f8fb !important; border: 1px solid var(--ds-line) !important;
+  border-left: 5px solid var(--ds-accent) !important; border-radius: 8px;
+}
+.reveal .jp-CodeCell .cm-editor, .reveal .jp-CodeCell .cm-content, .reveal .jp-CodeCell .highlight pre,
+.reveal .jp-CodeCell .CodeMirror {
+  font-family: var(--ds-mono) !important; font-size: 22px !important; line-height: 1.5 !important;
+  background: transparent !important;
+}
+.reveal .jp-OutputArea-output pre, .reveal .jp-OutputArea-output { font-family: var(--ds-mono); font-size: 20px !important; }
+.reveal .jp-OutputArea-output img { max-height: 58vh; width: auto; border-radius: 6px; }
+.reveal .jp-OutputArea-output table.dataframe { font-size: 19px !important; width: 100% !important; }
+.reveal .jp-OutputArea-output table.dataframe thead th, .reveal .jp-OutputArea-output table.dataframe th { background: var(--ds-soft2) !important; color: var(--ds-ink) !important; font-weight: 700 !important; }
+
+/* ---------- layout helpers used by the build script */
+.reveal .ds-cols { display: flex; gap: 36px; align-items: flex-start; }
+.reveal .ds-cols > div { flex: 1 1 0; min-width: 0; }
+.reveal .ds-cols > div:last-child { flex: 1.4 1 0; }   /* the figure column */
+.reveal .ds-cols > div.ds-wide { flex: 1.6 1 0; }
+.reveal .ds-cols img { width: 100%; height: auto; max-height: 74vh; object-fit: contain; margin-top: 0 !important; }
+.reveal .ds-fact { color: var(--ds-muted); font-size: 0.92em; }
+
+/* explanation slides: meaning on the left, the result on the right */
+.reveal .ds-explain { display: flex; gap: 32px; align-items: center; }
+.reveal .ds-explain > div:first-child { flex: 1 1 0; min-width: 0; }
+.reveal .ds-explain > div.ds-xfig { flex: 1.12 1 0; min-width: 0; }
+.reveal .ds-card { border-radius: 10px; padding: 10px 20px; margin-bottom: 14px; font-size: 29px; line-height: 1.38; }
+.reveal .jp-RenderedHTMLCommon .ds-card p { margin: 0.12em 0 !important; }
+.reveal .ds-x1 { background: var(--ds-soft2); }
+.reveal .ds-x2 { background: #e6f6ef; }
+.reveal .ds-x3 { background: #fff4e3; }
+.reveal .ds-xrow { display: flex; gap: 18px; align-items: stretch; margin-top: 10px; }
+.reveal .ds-xrow .ds-card { flex: 1 1 0; min-width: 0; margin-bottom: 0; font-size: 24px; }
+.reveal .ds-xfig img { margin: 0 auto !important; max-height: 560px !important; max-width: 100% !important; }
+.reveal .ds-two .ds-xfig img { max-height: 400px !important; }
+.reveal .ds-xfig pre.ds-result + p img { max-height: 430px !important; }
+.reveal .ds-xrow ~ *, .reveal .ds-xfig + .ds-xrow { margin-top: 14px; }
+.reveal .jp-RenderedHTMLCommon pre.ds-result { background: var(--ds-soft) !important; color: var(--ds-ink) !important;
+  border: 1px solid var(--ds-line); font-family: var(--ds-mono) !important; font-size: 21px !important; line-height: 1.38 !important;
+  margin: 0 0 14px !important; white-space: pre-wrap; overflow-x: auto; }
+.reveal .ds-xfig table { font-size: 19px !important; }
+.reveal .ds-xfig table th, .reveal .ds-xfig table td { padding: 6px 8px !important; }
+
+/* step chips */
+.reveal .ds-steps { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 22px; }
+.reveal .ds-steps span { background: var(--ds-soft); border: 1px solid var(--ds-line); color: var(--ds-ink);
+  font-weight: 600; font-size: 24px; padding: 10px 18px; border-radius: 999px; }
+.reveal .ds-steps span:nth-child(-n+3) { background: var(--ds-soft2); }
+
+/* title slide */
+.reveal .ds-title { padding: 40px 0 10px; }
+.reveal .ds-kicker {
+  display: inline-block; font-size: 20px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: #fff; background: var(--ds-accent); padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+}
+.reveal .ds-title h1 {
+  font-size: 72px !important; border: none !important; margin-bottom: 0.15em !important; padding: 0;
+}
+.reveal .ds-title h1::after { display: none; }
+.reveal .ds-subtitle { font-size: 32px; color: var(--ds-muted); margin-bottom: 30px; }
+.reveal ol.ds-agenda { list-style: none; counter-reset: ag; display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px 28px; margin: 0 !important; padding: 0 !important; }
+.reveal ol.ds-agenda li { counter-increment: ag; background: var(--ds-soft); border-radius: 10px;
+  padding: 12px 16px 12px 58px !important; position: relative; margin: 0 !important; font-weight: 500; }
+.reveal ol.ds-agenda li::before { content: counter(ag); position: absolute; left: 14px; top: 50%;
+  transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%; background: var(--ds-ink);
+  color: #fff; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center; }
+
+/* section divider slides */
+.reveal .ds-section { padding-top: 16vh; }
+.reveal .ds-section .ds-kicker { background: var(--ds-accent2); }
+.reveal .ds-section h1 { font-size: 68px !important; border: none !important; }
+.reveal .ds-section h1::after { display: none; }
+.reveal .ds-section p { font-size: 32px; color: var(--ds-muted); max-width: 1200px; }
+
+/* footer + slide number */
+#rise-footer, .ds-footer-fixed {
+  position: fixed !important; top: auto !important; bottom: 14px; left: 56px; font-family: var(--ds-font); font-size: 14px;
+  color: var(--ds-muted); letter-spacing: 0.04em; z-index: 30;
+}
+.reveal .slide-number { background: transparent !important; color: var(--ds-muted) !important;
+  font-family: var(--ds-font); font-size: 14px !important; right: 110px !important; bottom: 12px !important; }
+.reveal .controls { transform: scale(0.75); transform-origin: bottom right; }
+.reveal .progress { color: var(--ds-accent) !important; height: 4px !important; }
+.reveal .controls { color: var(--ds-accent) !important; }
+
+/* decks without vertical sub-slides: no up/down arrows (reveal.js also shows one for click-to-reveal bullets) */
+.reveal:not(:has(.slides > section > section ~ section)) .controls .navigate-down,
+.reveal:not(:has(.slides > section > section ~ section)) .controls .navigate-up { display: none !important; }

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root { --ink:#14213d; --body:#2b3445; --muted:#5d6779; --accent:#2a78d6; --accent2:#eb6834; --good:#15875c;
+  --soft:#f3f6fb; --soft2:#eaf1fb; --line:#dde4ee; --panel:#0f1b2d;
+  --font:"Inter","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono","Cascadia Code",Consolas,Menlo,monospace; }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; overflow:hidden; background:#fff; font-family:var(--font); color:var(--body); }
+#stage { position:absolute; left:50%; top:50%; width:1600px; height:900px; transform-origin:0 0; overflow:hidden; background:#fff; cursor:default; }
+code { font-family:var(--mono); font-size:.88em; background:var(--soft2); color:#1c5cab; padding:1px 7px; border-radius:5px; }
+.in { animation:rise .45s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes rise { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+
+/* card */
+.top { position:absolute; left:56px; right:56px; top:32px; display:flex; align-items:center; gap:16px; }
+.chip { font-size:19px; font-weight:700; color:#fff; background:var(--accent); padding:6px 16px; border-radius:99px; }
+.phase { font-size:21px; font-weight:700; color:var(--accent2); }
+.ask { position:absolute; left:56px; right:56px; top:88px; font-size:38px; line-height:1.28; font-weight:700; color:var(--ink); min-height:100px; display:flex; align-items:center; }
+.ask b { color:var(--accent2); }
+.codebox { position:absolute; left:56px; top:212px; width:900px; height:606px; background:var(--panel); border-radius:14px; overflow:hidden; transition:background .4s; }
+.codebox .bar { height:44px; display:flex; align-items:center; gap:9px; padding:0 20px; border-bottom:1px solid #22324b; color:#9fb0c8; font-size:17px; }
+.bar i { width:13px; height:13px; border-radius:50%; background:#33445f; }
+.bar span { margin-left:auto; }
+pre { margin:0; font-family:var(--mono); }
+#code { padding:26px 28px; color:#e6edf6; font-size:26px; line-height:1.62; white-space:pre; }
+.k{color:#ff9d7a}.s{color:#8fdca4}.n{color:#ffd479}.c{color:#8a9ab3}.o{color:#b9c7da}.b{color:#7cc4ff}.m{color:#7cc4ff}
+.blank { display:inline-block; border-radius:6px; background:#2b3f5e; border-bottom:3px solid #ffd479; height:1.25em; line-height:1.25; vertical-align:text-bottom; animation:pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 50% { background:#3d567c; } }
+.key { border-radius:5px; animation:glow 1.5s ease-out both; }
+@keyframes glow { 0%{ background:#ffd47999; } 100%{ background:#ffd4792b; } }
+.cursor { display:inline-block; width:.55em; height:1.15em; background:#7cc4ff; vertical-align:text-bottom; animation:blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity:0; } }
+
+/* think state: covers the code area */
+.think { position:absolute; left:56px; right:56px; top:212px; height:606px; background:var(--soft); border:3px dashed #b9c9e0; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; }
+.think .q { font-size:150px; font-weight:800; line-height:1; color:var(--accent); animation:bob 2.2s ease-in-out infinite; }
+@keyframes bob { 50% { transform:translateY(-14px) rotate(4deg); } }
+.think .t { font-size:46px; font-weight:800; color:var(--ink); }
+.think .u { font-size:25px; color:var(--muted); }
+.clock { font-size:52px; font-weight:800; color:var(--accent2); font-variant-numeric:tabular-nums; min-height:62px; }
+
+/* right column */
+.right { position:absolute; left:984px; right:56px; top:212px; height:606px; }
+.wide .codebox { width:600px; animation:shrink .5s cubic-bezier(.2,.8,.3,1); } .wide .right { left:684px; }
+@keyframes shrink { from { width:900px; } }
+.why { display:flex; gap:16px; font-size:26px; line-height:1.4; padding:15px 18px; margin-bottom:14px; background:var(--soft); border-radius:12px; }
+.why em { flex:none; width:38px; height:38px; border-radius:50%; background:var(--accent); color:#fff; font-style:normal; font-weight:700; font-size:20px; display:flex; align-items:center; justify-content:center; }
+.hintnote { font-size:28px; line-height:1.45; color:var(--body); padding:22px 24px; background:#fff6e6; border-radius:12px; }
+.outwrap { height:100%; display:flex; flex-direction:column; gap:16px; }
+.outwrap h4 { margin:0; font-size:20px; color:var(--muted); font-weight:700; }
+.out { flex:1; min-height:0; overflow:hidden; border:1px solid var(--line); border-radius:12px; padding:14px; display:flex; align-items:center; justify-content:center; }
+.out img { max-width:100%; max-height:100%; object-fit:contain; }
+.out pre { font-size:24px; line-height:1.4; color:var(--ink); }
+.fit { transform-origin:center; flex:none; }
+.out table { border-collapse:collapse; font-size:24px; }
+.out th { background:var(--soft2); color:var(--ink); } .out th, .out td { padding:8px 14px; border:1px solid var(--line); text-align:right; white-space:nowrap; }
+.take { font-size:26px; line-height:1.38; font-weight:600; color:var(--ink); background:#e6f6ef; border-radius:12px; padding:16px 20px; }
+
+/* self-rating, footer */
+.rate { position:absolute; left:56px; bottom:24px; display:flex; gap:12px; align-items:center; font-size:20px; color:var(--muted); }
+button { font:600 19px var(--font); color:var(--ink); background:#fff; border:2px solid var(--line); border-radius:99px; padding:7px 17px; cursor:pointer; }
+button:hover { border-color:var(--accent); } button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+.foot { position:absolute; right:56px; bottom:31px; font-size:18px; color:var(--muted); }
+#bar { position:absolute; left:0; bottom:0; height:6px; background:var(--accent); transition:width .3s; }
+
+/* title, summary */
+.cover { position:absolute; inset:0; padding:150px 110px; background:var(--ink); color:#dbe6f6; }
+.cover h1 { font-size:92px; line-height:1.05; margin:22px 0 12px; color:#fff; letter-spacing:-.02em; }
+.cover p { font-size:36px; margin:0 0 44px; }
+.flow { display:flex; gap:20px; } .flow div { flex:1; background:#22335a; border-radius:14px; padding:24px; font-size:27px; line-height:1.35; }
+.flow b { display:block; color:#ffd479; font-size:31px; margin-bottom:6px; }
+.keys { position:absolute; left:110px; bottom:56px; font-size:21px; color:#b3c3dc; }
+.sum { position:absolute; inset:0; padding:56px; } .sum h1 { font-size:54px; margin:0 0 6px; color:var(--ink); }
+.sum p { font-size:27px; margin:0 0 22px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; }
+.grid button { display:flex; gap:14px; align-items:center; border-radius:10px; text-align:left; font-weight:500; padding:10px 14px; min-height:74px; color:var(--body); }
+.grid.three { grid-template-columns:repeat(3,1fr); } .grid.three button { font-size:18px; padding:8px 12px; }
+.grid span { flex:1; } .grid .r { flex:none; font-weight:700; width:132px; text-align:center; border-radius:99px; padding:5px 0; background:var(--soft); }
+.r.g3 { background:#e6f6ef !important; color:var(--good); } .r.g2 { background:#fff6e6 !important; color:#8a5a00; } .r.g1 { background:#fdeaea !important; color:#b3261e; }
+@media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById("data").textContent), N = D.cards.length;
+const stage = document.getElementById("stage"), KEY = "recall-s" + D.session;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let slide = 0, step = 0, typing = null, clock = null, left = 60;      // slide 0 = cover, 1..N cards, N+1 = summary
+let ratings = {};
+try { ratings = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const LABEL = {3: "Got it", 2: "Needed hint", 1: "Forgot"};
+
+const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const $ = id => document.getElementById(id);
+// steps of a card: 0 think, 1 hint, 2..C+1 code pieces, C+2 output
+const last = s => s >= 1 && s <= N ? D.cards[s - 1].chunks.length + 2 : 0;
+
+function scale() {
+  const k = Math.min(innerWidth / 1600, innerHeight / 900);
+  stage.style.transform = `scale(${k}) translate(-50%,-50%)`;
+}
+const runHTML = ([c, t, b]) => `<span class="${c}${b ? " key" : ""}">${esc(t)}</span>`;
+const chunkHTML = ch => ch.runs.map(runHTML).join("");
+function hintHTML(card) {
+  let h = "", w = 0;
+  const flush = () => { if (w) { h += `<span class="blank" style="width:${w}ch"></span>`; w = 0; } };
+  card.chunks.forEach((ch, i) => {
+    if (i) { flush(); h += "\n"; }
+    ch.runs.forEach(([c, t, b]) => { if (b) w += t.length; else { flush(); h += `<span class="${c}">${esc(t)}</span>`; } });
+  });
+  flush();
+  return h;
+}
+function stopClock() { clearInterval(clock); clock = null; left = 60; }
+function toggleClock() {
+  if (clock) { stopClock(); $("clock").textContent = ""; return; }
+  const show = () => { if ($("clock")) $("clock").textContent = left > 0 ? left + " s" : "Time!"; };
+  show();
+  clock = setInterval(() => { left--; show(); if (left <= 0) { clearInterval(clock); clock = null; left = 60; } }, 1000);
+}
+
+function fitCode(card) {      // biggest font that fits the final code; measured once so it never jumps
+  const el = $("code"), keep = el.innerHTML, box = el.parentElement;
+  el.innerHTML = card.chunks.map(chunkHTML).join("\n");
+  let f = 30; el.style.width = "max-content";
+  do { el.style.fontSize = f + "px"; f--; } while (f > 13 && (el.scrollWidth > (stage.classList.contains("wide") ? 600 : 900) || el.offsetHeight > box.clientHeight - 44));
+  el.innerHTML = keep;
+}
+function fitOut() {
+  const f = document.querySelector(".fit");
+  if (!f) return;
+  const b = f.parentElement, k = Math.min(1.4, (b.clientWidth - 28) / f.offsetWidth, (b.clientHeight - 28) / f.offsetHeight);
+  f.style.transform = `scale(${k})`;
+}
+
+function type(card, i) {
+  const el = $("code"), done = card.chunks.slice(0, i).map(c => chunkHTML(c) + "\n").join(""), runs = card.chunks[i].runs;
+  const total = runs.reduce((a, r) => a + r[1].length, 0);
+  const draw = n => {
+    let h = done, m = n;
+    for (const [c, t, b] of runs) { if (m <= 0) break; h += runHTML([c, t.slice(0, m), b && m >= t.length]); m -= t.length; }
+    el.innerHTML = h + '<span class="cursor"></span>';
+  };
+  const finish = () => { cancelAnimationFrame(typing && typing.id); typing = null; draw(total); $("w" + i).style.visibility = "visible"; $("w" + i).classList.add("in"); };
+  if (reduced) { typing = null; return finish(); }
+  const t0 = performance.now(), speed = Math.max(24, total / 3.2);     // characters per second, about 3 s at most
+  let prev = -1;
+  const tick = t => {
+    const n = Math.floor((t - t0) / 1000 * speed);
+    if (n >= total) return finish();
+    if (n !== prev) { draw(n); prev = n; }
+    typing.id = requestAnimationFrame(tick);
+  };
+  typing = {id: 0, finish};
+  draw(0);
+  typing.id = requestAnimationFrame(tick);
+}
+
+function outHTML(o) {
+  let h = o.img ? `<img src="${o.img}" alt="Chart drawn by the code">` : "";
+  if (!h) {
+    const inner = (o.text ? `<pre>${esc(o.text.replace(/\n$/, ""))}</pre>` : "") + o.html;
+    h = inner ? `<div class="fit">${inner}</div>` : `<div class="fit" style="font-size:27px;color:var(--muted)">Nothing printed, and that's correct.</div>`;
+  }
+  return h;
+}
+
+function render(forward) {
+  if (typing) { cancelAnimationFrame(typing.id); typing = null; }
+  stopClock();
+  try { history.replaceState(null, "", "#" + slide + "." + step); } catch (e) {}
+  if (slide === 0) cover(); else if (slide > N) summary(); else cardView(forward);
+  stage.insertAdjacentHTML("beforeend", `<div id="bar" style="width:${slide / (N + 1) * 100}%"></div>`);
+}
+function cover() {
+  stage.classList.remove("wide");
+  stage.innerHTML = `<div class="cover"><span class="chip">Session ${D.session} · ${esc(D.dataset)}</span>
+    <h1 class="in">Do you remember the code?</h1><p class="in" style="animation-delay:.12s">${esc(D.title)}: ${N} questions</p>
+    <div class="flow in" style="animation-delay:.25s"><div><b>Think</b>Say the code, or write it on paper</div><div><b>Hint</b>See it with blanks</div><div><b>Code</b>Watch it piece by piece</div><div><b>Output</b>What did it do?</div></div>
+    <div class="keys">→ or Space: next &nbsp;·&nbsp; ←: back &nbsp;·&nbsp; S: skip hint &nbsp;·&nbsp; A: whole answer &nbsp;·&nbsp; T: 60 s timer &nbsp;·&nbsp; 1 2 3: rate &nbsp;·&nbsp; O: all questions &nbsp;·&nbsp; F: full screen</div></div>`;
+}
+function cardView(forward) {
+  const c = D.cards[slide - 1], C = c.chunks.length, shown = Math.min(Math.max(step - 1, 0), C), out = step === C + 2;
+  const phase = step === 0 ? "Think" : step === 1 ? "Hint" : out ? "Output" : `Code ${shown} of ${C}`;
+  let h = `<div class="top"><span class="chip">${esc(c.topic)}</span><span class="phase">${phase}</span></div>
+    <div class="ask${step === 0 ? " in" : ""}"><div>${c.ask}</div></div>`;
+  if (step === 0) h += `<div class="think in" style="animation-delay:.15s"><div class="q">?</div><div class="t">Do you remember the code?</div>
+      <div class="u">Say it out loud or write it down first</div><div class="clock" id="clock"></div><button data-act="timer">Start / stop 60 s timer</button></div>`;
+  else {
+    h += `<div class="codebox${step === 1 ? " in" : ""}"><div class="bar"><i></i><i></i><i></i><span>Python</span></div><pre id="code"></pre></div><div class="right">`;
+    if (step === 1) h += `<div class="hintnote in" style="animation-delay:.3s"><b>Can you fill in the blanks?</b><br>The yellow lines are the parts to remember.</div>`;
+    else if (!out) c.chunks.slice(0, shown).forEach((ch, i) => { h += `<div class="why" id="w${i}"${forward && i === shown - 1 ? ' style="visibility:hidden"' : ""}><em>${i + 1}</em><div>${ch.why}</div></div>`; });
+    else h += `<div class="outwrap in"><h4>Output</h4><div class="out">${outHTML(c.out)}</div><div class="take">${c.take}</div></div>`;
+    h += `</div>`;
+  }
+  if (out) h += `<div class="rate">How did it go? ${[3, 2, 1].map(r => `<button data-rate="${r}" class="${ratings[slide] === r ? "on" : ""}">${LABEL[r]}</button>`).join("")}</div>`;
+  h += `<div class="foot">Session ${D.session} · ${slide} / ${N}</div>`;
+  stage.innerHTML = h;
+  stage.classList.toggle("wide", out && !!(c.out.img || c.out.html || c.out.text.split("\n").some(l => l.length > 34)));
+  if (step === 0) return;
+  fitCode(c);
+  if (step === 1) $("code").innerHTML = hintHTML(c);
+  else if (forward && !out) type(c, shown - 1);
+  else $("code").innerHTML = c.chunks.slice(0, shown).map(chunkHTML).join("\n");
+  fitOut();
+}
+function summary() {
+  stage.classList.remove("wide");
+  const got = Object.values(ratings).filter(r => r === 3).length;
+  stage.innerHTML = `<div class="sum"><h1>How much did you remember?</h1><p>${got} of ${N} without help. Click a question to try it again. &nbsp;<button data-act="reset">Clear ratings</button></p>
+    <div class="grid${N > 14 ? " three" : ""}">${D.cards.map((c, i) => `<button data-go="${i + 1}"><b>${i + 1}</b><span>${c.ask}</span><span class="r g${ratings[i + 1] || 0}">${LABEL[ratings[i + 1]] || "Not rated"}</span></button>`).join("")}</div></div>`;
+}
+
+function next() {
+  if (typing) return typing.finish();
+  if (step < last(slide)) step++; else if (slide <= N) { slide++; step = 0; } else return;
+  render(true);
+}
+function back() {
+  if (step > 0) step--; else if (slide > 0) { slide--; step = last(slide); } else return;
+  render(false);
+}
+function go(s) { slide = s; step = 0; render(false); }
+function rate(r) {
+  if (slide < 1 || slide > N) return;
+  ratings[slide] = r; save();
+  document.querySelectorAll("[data-rate]").forEach(b => b.classList.toggle("on", +b.dataset.rate === r));
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(ratings)); } catch (e) {} }
+
+stage.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return slide > N ? undefined : next();
+  b.blur();
+  if (b.dataset.rate) rate(+b.dataset.rate);
+  else if (b.dataset.go) go(+b.dataset.go);
+  else if (b.dataset.act === "timer") toggleClock();
+  else if (b.dataset.act === "reset") { ratings = {}; save(); render(false); }
+});
+addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const onCard = slide >= 1 && slide <= N, k = e.key;
+  if (document.activeElement.tagName === "BUTTON" && (k === " " || k === "Enter")) return;
+  if (["ArrowRight", " ", "PageDown", "Enter"].includes(k)) { e.preventDefault(); next(); }
+  else if (["ArrowLeft", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); back(); }
+  else if (k === "Home") go(0);
+  else if (k === "End" || k.toLowerCase() === "o") go(N + 1);
+  else if (k.toLowerCase() === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  else if (onCard && k.toLowerCase() === "t" && step === 0) toggleClock();
+  else if (onCard && k.toLowerCase() === "s" && step < 2) { step = 2; render(true); }
+  else if (onCard && k.toLowerCase() === "a") { step = last(slide); render(true); }
+  else if (onCard && "123".includes(k)) rate({1: 3, 2: 2, 3: 1}[k]);
+});
+addEventListener("resize", scale);
+function fromHash() {
+  const m = location.hash.match(/^#(\d+)\.(\d+)$/);
+  if (m) { slide = Math.min(+m[1], N + 1); step = Math.min(+m[2], last(slide)); }
+}
+fromHash(); scale(); render(false);
+</script>
+</body>
+</html>
