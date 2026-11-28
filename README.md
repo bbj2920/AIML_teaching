@@ -1,6 +1,6 @@
 # Intro to Data Science: 4 × 90-minute sessions
 
-A hands-on course for a high school student who already knows Python.
+A hands-on course for middle school and high school students who already know basic Python.
 Every session uses a classic textbook dataset and follows one workflow:
 
 **Ask a question → Get data → Clean → Explore → Model → Evaluate → Communicate**
